@@ -1,0 +1,145 @@
+data:
+  augment: true
+  batch_size: 2
+  cache_sinograms: true
+  cohort: synthetic
+  max_eval_slices: null
+  max_train_slices: null
+  num_workers: 4
+  patch_size: 256
+  persistent_workers: true
+  pin_memory: true
+  prefetch_factor: 4
+  root: data
+  synthetic_patients: 40
+  synthetic_sites:
+  - SITE_A
+  - SITE_B
+  synthetic_slices_per_patient: 12
+  test_frac: 0.25
+  train_frac: 0.6
+  val_frac: 0.15
+evaluation:
+  bootstrap_alpha: 0.05
+  bootstrap_n: 2000
+  ensemble_members: 3
+  lesion_contrasts_hu:
+  - 30.0
+  - 20.0
+  - 10.0
+  lesion_radii_px:
+  - 10
+  - 7
+  - 4
+  mc_dropout_samples: 16
+  robustness_blur_sigmas:
+  - 0.0
+  - 0.5
+  - 1.0
+  robustness_noise_sigmas:
+  - 0.0
+  - 5.0
+  - 10.0
+  - 20.0
+  tta: true
+experiment_id: pikan_main
+geometry:
+  angle_chunk: 64
+  angle_range: 360.0
+  det_spacing: 1.2
+  dsd: 1100.0
+  dso: 600.0
+  filter_cutoff: 1.0
+  filter_name: hann
+  fov_radius: null
+  image_size: 256
+  mode: fan
+  n_angles: 512
+  n_detectors: 448
+  n_samples_per_ray: null
+loss:
+  charbonnier_eps: 0.001
+  deep_supervision_gamma: 0.7
+  w_charbonnier: 1.0
+  w_gradient: 0.05
+  w_nll: 0.05
+  w_pwls: 0.02
+  w_ssim: 0.1
+model:
+  base_channels: 32
+  checkpoint_stages: true
+  dropout: 0.1
+  kan_grid_range:
+  - -2.0
+  - 2.0
+  kan_grid_size: 8
+  kan_spline_order: 3
+  n_stages: 6
+  name: pikan
+  norm: group
+  prox_type: kan
+  share_stage_weights: false
+  use_data_consistency: true
+  use_sinogram_branch: true
+  use_uncertainty: true
+noise:
+  blank_photons_full: 100000.0
+  dose_fractions:
+  - 0.5
+  - 0.25
+  - 0.1
+  electronic_sigma: 10.0
+  hu_max: 3071.0
+  hu_min: -1024.0
+  hu_window:
+  - -160.0
+  - 240.0
+  min_counts: 1.0
+  mu_water: 0.019
+  primary_dose_fraction: 0.25
+notes: ''
+optim:
+  accum_steps: 1
+  adversarial_weight: 0.0
+  betas:
+  - 0.9
+  - 0.99
+  early_stop_patience: 12
+  ema_decay: 0.0
+  epochs: 60
+  grad_clip: 1.0
+  lr: 0.0002
+  min_lr: 1.0e-06
+  monitor: psnr
+  monitor_mode: max
+  perceptual_weight: 0.0
+  warmup_epochs: 2
+  weight_decay: 1.0e-05
+paths:
+  checkpoints: checkpoints
+  figures: figures
+  logs: logs
+  outputs: results
+  predictions: predictions
+  project_root: .
+  splits: splits
+  statistical_tests: statistical_tests
+  tables: tables
+runtime:
+  activation_checkpointing: true
+  benchmark_cudnn: true
+  channels_last: false
+  deterministic: false
+  device: cuda
+  enable_bf16: true
+  enable_tf32: true
+  max_batch_size_probe: 16
+  reserve_fraction: 0.3
+  seed: 1337
+  seeds:
+  - 1337
+  - 2024
+  - 7
+  target_fraction: 0.68
+  use_torch_compile: false
+tier: 1

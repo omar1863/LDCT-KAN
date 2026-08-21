@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------------
+# PIKAN-Net: physics-informed KAN for low-dose CT reconstruction
+# Target hardware: 1 x NVIDIA RTX 5090 (32 GB). Single GPU only.
+#
+# Install PyTorch first, matched to your CUDA runtime. RTX 5090 is sm_120 and
+# needs a CUDA 12.8+ build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# then:
+#   pip install -r requirements.txt
+# ---------------------------------------------------------------------------
+
+# --- core (required) -------------------------------------------------------
+torch>=2.4
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+PyYAML>=6.0
+tqdm>=4.65
+
+# --- tables and reporting (required) --------------------------------------
+pandas>=2.0
+
+# --- medical image I/O (required only for real DICOM / NIfTI cohorts) ------
+# The synthetic verification cohort needs neither.
+pydicom>=2.4
+nibabel>=5.1
+
+# --- optional --------------------------------------------------------------
+openpyxl>=3.1          # Excel export of the publication tables
+scikit-image>=0.21     # convenience image utilities in exploratory work
+optuna>=3.4            # sequential (n_jobs=1) hyperparameter search
+jupyter>=1.0           # to run notebooks/research_pipeline.ipynb
+nbclient>=0.9          # to execute the notebook headlessly
+ipykernel>=6.25
+
+# --- development -----------------------------------------------------------
+pytest>=7.4
+
+# NOT used anywhere in this project, by design:
+#   deepspeed, fairscale, horovod, accelerate (multi-GPU), any DDP/FSDP launcher.
+# The pipeline is single-GPU and ldctkan.gpu.assert_single_gpu() enforces it.

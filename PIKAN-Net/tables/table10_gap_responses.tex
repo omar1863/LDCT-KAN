@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\caption{How the proposed design responds to each recurring limitation of the reviewed literature, and which experiment demonstrates the response.}
+\label{tab:table10_gap_responses}
+\begin{tabular}{lrr}
+\toprule
+Recurring limitation & Observed in & Response in this work \\
+\midrule
+No study evaluates a Kolmogorov-Arnold operator, in any form. & All 135 screened studies & The KAN is the learned proximal operator, compared against CNN and MLP operators of identical topology and, separately, identical parameter count (A1-A4). \\
+Physics is decoupled from the learned prior; unrolling is rare. & RED-CNN [1], Kang [28], Wolterink [15], Zhao [8], HybridFormer [4] & A matched-adjoint, Lipschitz-normalised weighted-least-squares step in every unrolled stage, with a learned step size, ablated by B\_no\_data\_consistency. \\
+Poor generalisation across reconstruction kernels and dose levels. & Zeng [12] documents it; Zhao [8] and Usui [34] exhibit it & Kernel shift implemented as ramp apodisation (MTF-50 0.15-0.50 c/px), dose sweep at 50/25/10 \%, detector response and gain drift -- all at inference only, plus leave-one-site-out without fine-tuning. \\
+Over-smoothing that erases low-contrast detail. & Zhao [8] (emphysema underestimation), Usui [34], Kang [28] & Charbonnier rather than MSE, an explicit gradient term, and GMSD / EPI / HFEN plus model-observer detectability as reported endpoints, so over-smoothing cannot be hidden behind a PSNR gain. \\
+Evaluation restricted to pixel-fidelity metrics. & The large majority of reviewed studies & NPW d', CNR, NPS peak frequency and MTF-50 are co-primary or secondary endpoints alongside PSNR and SSIM. \\
+Uncertainty absent; its calibration never assessed. & 134/135 have none; Gomez [7] has uncertainty but no calibration & Heteroscedastic head plus MC dropout, assessed with PICP, MPIW, regression ECE, NLL and AUSE, recalibrated on validation data only. \\
+Single benchmark, single scanner, narrow anatomy. & AAPM Mayo dominates [1, 4, 17, 28, 48, 53] & Patient-level stratified splits over site and anatomy, grouped k-fold, and leave-one-site-out; the loader accepts DICOM, NIfTI and npy so additional cohorts need no code change. \\
+Statistical significance frequently not reported. & ASCON [17] among others; reader studies underpowered [29] & Patient-level cluster bootstrap CIs, paired Wilcoxon (exact under ties), Holm correction across the baseline family, and effect sizes for every reported endpoint. \\
+Reproducibility: datasets, splits and dose levels often undisclosed. & Zhang [14], Dutta [9], Gomez [7], Guo [38] & Fingerprinted split files that are rejected if edited, a config hash and full environment record on every artefact, and an analysis stage that reruns from the saved payloads alone. \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Prior studies identified in the attached systematic review. Fields reproduce what the review reports; 'not reported' means the review states the detail was not disclosed, which is itself one of its findings.}
+\label{tab:table9_prior_studies}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Study & Dataset & Task & Architecture & Validation & Main metric & External validation & Explainability & Calibration / uncertainty & Major limitation \\
+\midrule
+Chen et al., 2017 (RED-CNN) [1] & NBIA + Mayo (abdomen) & Image-domain denoising & Residual encoder-decoder CNN & Single-centre hold-out & PSNR / SSIM / RMSE (competitive) & No & No & No & Physics modelled only implicitly through noise injection; no head or paediatric data \\
+Kang et al., 2016 (wavelet residual CNN) [28] & AAPM Grand Challenge (abdomen) & Quarter-dose denoising & Wavelet-domain residual CNN & Grand Challenge hold-out (2nd place) & Challenge score & No & No & No & Quarter dose only; blurring at lower noise levels; no multi-anatomy testing \\
+Wolterink et al., 2017 (GAN) [15] & Cardiac CT phantom & Noise reduction & GAN & Phantom only & Image statistics; calcium scoring & No & No & No & Cardiac phantom only; no abdominal/chest generalisation; no physics terms \\
+Shan et al., 2018 (MAP-NN) [29] & Chest and abdomen, clinical & Progressive denoising & Modularised adaptive-processing NN & Reader study vs. three commercial IR vendors & Radiologist preference (favourable/comparable) & No & No & No & Limited statistical power; reader study needs expansion; no physics unrolling \\
+Zhao et al., 2019 (ultra-low-dose DnCNN) [8] & Clinical chest CT & Ultra-low-dose denoising + emphysema quantification & DnCNN & Single-centre & PSNR +8 dB at 3 \% dose & No & No & No & Over-smoothing causes emphysema underestimation; one clinical task evaluated \\
+MacDougall et al., 2019 (paediatric residual CNN) [20] & Paediatric abdominal LDCT (11 training patients) & Denoising & Residual CNN & Retrospective, single scanner & 31 \% noise reduction; preferred over FBP by radiologists & No & No & No & Very small training set; single scanner; no dose-response curve \\
+Zeng et al. (cross-kernel generalisability) [12] & Multi-kernel clinical CT & Generalisation assessment & Image-domain CNN denoisers & Cross-kernel evaluation & Noise power spectrum shift & Yes (kernel shift) & No & No & Documents the failure rather than fixing it: image-domain CNNs generalise poorly across reconstruction kernels \\
+Huang et al., 2021 (DU-GAN) [3] & AAPM Mayo (abdomen) & Image-domain denoising & GAN with dual U-Net discriminators (image + gradient) & Single-centre hold-out & Superior SSIM & No & Confidence map (visualisation only) & Visualised, not calibrated & No convergence guarantee; no reader study; limited dose levels \\
+Chen et al., 2023 (ASCON) [17] & Mayo-2016 and Mayo-2020 & Image-domain denoising & Anatomy-aware supervised contrastive learning & Single-centre hold-out on two Mayo releases & Best PSNR / RMSE / SSIM in its comparison & No & Anatomical interpretability maps & No & Statistical significance not reported; no physics constraints \\
+Jui et al., 2025 (HybridFormer) [4] & AAPM 2016 (abdomen) & Image-domain denoising & Residual convolution + Swin Transformer & Single-centre hold-out & +0.02 dB PSNR, +0.16 \% SSIM over prior state of the art & No & No & No & Improvements are incremental; no physics terms; clinical utility not assessed \\
+Dutta et al., 2026 (PnP-MBIR + N2N) [9] & Not reported & Reconstruction at 70-80 \% dose reduction & Plug-and-play MBIR with a self-supervised denoiser & Not reported & Qualitative high-quality reconstruction & No & No & No & Datasets and patient numbers not reported; no anatomy-specific breakdown \\
+Gomez \& Fernandez, 2026 (uncertainty-aware hybrid) [7] & Not disclosed & Image-domain denoising & Hybrid convolution-attention & Not disclosed & +0.9-1.3 dB PSNR, +1.5-2.4 \% SSIM & No & No & Yes -- the only reviewed study with an uncertainty component & No clinical validation; dataset characteristics not disclosed; calibration of the uncertainty never assessed \\
+Sefercioglu et al., 2025 (task-adaptive) [21] & Liver / liver-tumour segmentation cohort & Task-adaptive reconstruction & Reconstruction with a frozen segmentation regulariser & Single task, single cohort & Dice 0.707 vs. 0.874 at full dose & No & No & No & Validated on one organ task; the trade-off weight requires manual tuning \\
+\bottomrule
+\end{tabular}
+\end{table}
